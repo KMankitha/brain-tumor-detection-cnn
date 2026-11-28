@@ -9,6 +9,8 @@ import tensorflow as tf
 from PIL import Image
 import cv2
 from datetime import datetime
+import csv
+import io
 
 # Page configuration
 st.set_page_config(
@@ -366,6 +368,38 @@ if uploaded_file is not None:
                 delta_color="off"
             )
         
+        # Export session prediction history as a CSV file.
+        export_rows = []
+        for item in st.session_state.history:
+            row = {
+                "timestamp": item.get("timestamp", ""),
+                "filename": item.get("filename", ""),
+                "prediction": item.get("prediction", ""),
+                "confidence_percent": round(float(item.get("confidence", 0)), 2)
+            }
+            for class_name in CLASS_NAMES:
+                row[f"{class_name}_probability_percent"] = round(
+                    float(item.get("probabilities", {}).get(class_name, 0)), 2
+                )
+            export_rows.append(row)
+
+        csv_buffer = io.StringIO()
+        fieldnames = [
+            "timestamp", "filename", "prediction", "confidence_percent"
+        ] + [f"{class_name}_probability_percent" for class_name in CLASS_NAMES]
+        writer = csv.DictWriter(csv_buffer, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(export_rows)
+
+        st.download_button(
+            label="⬇️ Download Prediction History (CSV)",
+            data=csv_buffer.getvalue(),
+            file_name="brain_tumor_prediction_history.csv",
+            mime="text/csv",
+            use_container_width=True,
+            help="Download the predictions from this app session. Images are not included."
+        )
+
         st.markdown("""<div style="height: 1.5rem;"></div>""", unsafe_allow_html=True)
         
         # Medical disclaimer
