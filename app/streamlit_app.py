@@ -461,7 +461,7 @@ st.markdown("""
         </div>
         <div>
             <p style="font-weight: 700; color: #1F2937; margin: 0 0 0.6rem 0; font-size: 0.93rem; letter-spacing: 0.3px; text-transform: uppercase;">Performance Metrics</p>
-            <p style="color: #666; margin: 0; font-size: 0.92rem; line-height: 1.6;">86% Accuracy • F1: 0.86<br/>4 Tumor Classifications</p>
+            <p style="color: #666; margin: 0; font-size: 0.92rem; line-height: 1.6;">88% Accuracy • Macro F1: 0.88<br/>4 Tumor Classifications</p>
         </div>
         <div>
             <p style="font-weight: 700; color: #1F2937; margin: 0 0 0.6rem 0; font-size: 0.93rem; letter-spacing: 0.3px; text-transform: uppercase;">Application Status</p>
