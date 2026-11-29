@@ -429,6 +429,25 @@ else:
     """, unsafe_allow_html=True)
 
 # ============================================================================
+# MODEL EVALUATION - CONFUSION MATRIX
+# ============================================================================
+st.markdown("""<div style="height: 1px; background: linear-gradient(90deg, transparent 0%, #E0E0E0 50%, transparent 100%); margin: 2.5rem 0;"></div>""", unsafe_allow_html=True)
+st.markdown("## Model Evaluation – Confusion Matrix")
+st.caption("Evaluation result generated on the labelled test dataset. This is a saved model-evaluation artifact, not a live calculation from the image uploaded above.")
+
+confusion_matrix_path = os.path.join(
+    os.path.dirname(__file__), "..", "assets", "confusion_matrix.png"
+)
+if os.path.exists(confusion_matrix_path):
+    st.image(
+        confusion_matrix_path,
+        caption="Confusion Matrix – four MRI image classes",
+        use_container_width=True
+    )
+else:
+    st.info("Confusion matrix image is not available. Please check that assets/confusion_matrix.png is included in the repository.")
+
+# ============================================================================
 # PROFESSIONAL FOOTER
 # ============================================================================
 st.markdown("""<div style="height: 2px; background: linear-gradient(90deg, transparent 0%, #4A90E2 50%, transparent 100%); margin: 3.5rem 0 2.5rem 0;"></div>""", unsafe_allow_html=True)
