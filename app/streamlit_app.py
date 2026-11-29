@@ -442,7 +442,7 @@ if os.path.exists(confusion_matrix_path):
     st.image(
         confusion_matrix_path,
         caption="Confusion Matrix – four MRI image classes",
-        use_container_width=True
+        use_column_width=True
     )
 else:
     st.info("Confusion matrix image is not available. Please check that assets/confusion_matrix.png is included in the repository.")
